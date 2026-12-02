@@ -32,13 +32,15 @@ export default function ContactForm() {
       // Save a record and send the email notification side by side.
       // The email is what reaches the office, so a database hiccup must not block it.
       const [, emailResult] = await Promise.allSettled([
-        db.transact([
-          db.tx.ContactRequests[contactId].update({
-            ...data,
-            createdAt: Date.now(),
-          })
-        ]),
-        fetch('/.netlify/functions/send-email', {
+        db
+          ? db.transact([
+              db.tx.ContactRequests[contactId].update({
+                ...data,
+                createdAt: Date.now(),
+              })
+            ])
+          : Promise.resolve(),
+        fetch('/api/send-email', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ ...data, company_website }),

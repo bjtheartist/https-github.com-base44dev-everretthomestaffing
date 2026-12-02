@@ -6,6 +6,12 @@
 [build.environment]
   NODE_VERSION = "18"
 
+# Same form endpoint on every host
+[[redirects]]
+  from = "/api/send-email"
+  to = "/.netlify/functions/send-email"
+  status = 200
+
 # SPA routing - redirect all requests to index.html
 [[redirects]]
   from = "/*"
