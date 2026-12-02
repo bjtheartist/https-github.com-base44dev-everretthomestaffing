@@ -28,7 +28,7 @@ export default function Services() {
       id: 'personal-care',
       title: "Personal Care",
       icon: HandHeart,
-      image: "https://aqyefuonagwwxjxfllcz.supabase.co/storage/v1/object/public/everett%20home%20staffing2/1d4f551fd_image.png",
+      image: "/images/personal-care.jpg",
       description: "Respectful assistance with daily living activities to maintain hygiene and dignity.",
       features: ["Bathing & Showering Assistance", "Dressing & Grooming", "Toileting & Incontinence Care", "Mobility Assistance", "Oral Hygiene"]
     },
@@ -36,7 +36,7 @@ export default function Services() {
       id: 'companionship',
       title: "Companionship",
       icon: Coffee,
-      image: "https://aqyefuonagwwxjxfllcz.supabase.co/storage/v1/object/public/everett%20home%20staffing2/9c1c901f8_image.png",
+      image: "/images/companionship.jpg",
       description: "Meaningful social interaction to combat loneliness and enhance emotional well-being.",
       features: ["Friendly Conversation", "Reading & Games", "Accompaniment on Walks", "Hobby Engagement", "Light Exercise"]
     },
@@ -44,7 +44,7 @@ export default function Services() {
       id: 'meal-prep',
       title: "Meal Preparation",
       icon: Heart,
-      image: "https://aqyefuonagwwxjxfllcz.supabase.co/storage/v1/object/public/everett%20home%20staffing2/2052f9b92_image.png",
+      image: "/images/meal-preparation.jpg",
       description: "Nutritious, home-cooked meals tailored to specific dietary needs and preferences.",
       features: ["Menu Planning", "Grocery Shopping", "Cooking & Plating", "Dietary Monitoring", "Kitchen Cleanup"]
     },
@@ -52,7 +52,7 @@ export default function Services() {
       id: 'homemaking',
       title: "Light Housekeeping",
       icon: House,
-      image: "https://aqyefuonagwwxjxfllcz.supabase.co/storage/v1/object/public/everett%20home%20staffing2/f42a37b33_image.png",
+      image: "/images/light-housekeeping.jpg",
       description: "Keeping the home safe, clean, and organized to prevent falls and reduce stress.",
       features: ["Laundry & Linens", "Dusting & Vacuuming", "Pet Care Assistance", "Plant Care", "Organizing Clutter"]
     },
@@ -60,7 +60,7 @@ export default function Services() {
       id: 'medication',
       title: "Medication Reminders",
       icon: Pill,
-      image: "https://aqyefuonagwwxjxfllcz.supabase.co/storage/v1/object/public/everett%20home%20staffing2/53495e6c1_image.png",
+      image: "/images/medication-reminders.jpg",
       description: "Ensuring medications are taken on time and prescriptions are refilled.",
       features: ["Timely Reminders", "Prescription Pickup", "Monitoring Side Effects", "Hydration Reminders", "Family Updates"]
     },
@@ -68,7 +68,7 @@ export default function Services() {
       id: 'transportation',
       title: "Transportation",
       icon: Car,
-      image: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&q=80&w=800",
+      image: "/images/transportation.jpg",
       description: "Safe, reliable transportation to keep seniors active and connected to their community.",
       features: ["Doctor Appointments", "Social Events", "Religious Services", "Beauty Salon Visits", "Errands & Shopping"]
     },
@@ -76,7 +76,7 @@ export default function Services() {
       id: 'dementia',
       title: "Dementia Care",
       icon: Brain,
-      image: "https://aqyefuonagwwxjxfllcz.supabase.co/storage/v1/object/public/everett%20home%20staffing2/e805ce009_image.png",
+      image: "/images/dementia-care.jpg",
       description: "Specialized support for those living with Alzheimer's and other forms of dementia.",
       features: ["Memory Exercises", "Wandering Prevention", "Calming Techniques", "Routine Maintenance", "Respite for Family"]
     },
@@ -84,7 +84,7 @@ export default function Services() {
       id: 'respite',
       title: "Respite Care",
       icon: Clock,
-      image: "https://aqyefuonagwwxjxfllcz.supabase.co/storage/v1/object/public/everett%20home%20staffing2/d03bea649_image.png",
+      image: "/images/respite-care.jpg",
       description: "Temporary relief for family caregivers to rest, recharge, and attend to their own needs.",
       features: ["Flexible Hours", "Overnight Care", "Weekend Support", "Vacation Coverage", "Emergency Backup"]
     }
@@ -140,7 +140,7 @@ export default function Services() {
               <div className="relative">
                 <div className="aspect-[4/5] rounded-lg overflow-hidden shadow-2xl">
                   <OptimizedImage
-                    src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&q=80&w=2000"
+                    src="/images/services-hero.jpg"
                     alt="Caring hands"
                     className="w-full h-full object-cover"
                     containerClassName="w-full h-full"

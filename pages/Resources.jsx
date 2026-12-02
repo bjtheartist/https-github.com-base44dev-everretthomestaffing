@@ -76,7 +76,7 @@ export default function Resources() {
               <div className="relative">
                 <div className="aspect-[4/5] rounded-lg overflow-hidden shadow-2xl">
                   <OptimizedImage
-                    src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&q=80&w=2000"
+                    src="/images/resources-hero.jpg"
                     alt="Peaceful reading"
                     className="w-full h-full object-cover"
                     containerClassName="w-full h-full"

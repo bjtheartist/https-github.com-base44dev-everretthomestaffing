@@ -78,6 +78,8 @@ export default function Layout({ children, currentPageName }) {
           {/* Mobile Menu Toggle */}
           <button
             className="md:hidden p-2 text-elite-navy"
+            aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isMobileMenuOpen}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? <X size={24} weight="light" /> : <List size={24} weight="light" />}
@@ -191,10 +193,6 @@ export default function Layout({ children, currentPageName }) {
             <p className="text-[12px] text-elite-sage/60 tracking-wide">
               &copy; {new Date().getFullYear()} Everett Home Agency. All rights reserved.
             </p>
-            <div className="flex gap-8 text-[12px] text-elite-sage/60">
-              <a href="#" className="hover:text-elite-cream transition-colors">Privacy Policy</a>
-              <a href="#" className="hover:text-elite-cream transition-colors">Terms of Service</a>
-            </div>
           </div>
         </div>
       </footer>

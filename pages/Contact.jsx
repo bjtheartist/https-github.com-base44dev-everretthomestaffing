@@ -73,7 +73,7 @@ export default function Contact() {
               <div className="relative">
                 <div className="aspect-[4/5] rounded-lg overflow-hidden shadow-2xl">
                   <OptimizedImage
-                    src="https://images.unsplash.com/photo-1516387938699-a93567ec168e?auto=format&fit=crop&q=80&w=2000"
+                    src="/images/contact-hero.jpg"
                     alt="Contact us"
                     className="w-full h-full object-cover"
                     containerClassName="w-full h-full"

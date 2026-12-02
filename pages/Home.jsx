@@ -18,7 +18,7 @@ import { FadeIn, ScaleIn, StaggerContainer, StaggerItem } from '../Animations';
 import ContactForm from '../ContactForm';
 
 // Hero image
-const heroImage = "https://aqyefuonagwwxjxfllcz.supabase.co/storage/v1/object/public/everett%20home%20staffing2/4853e8c4c_image.png";
+const heroImage = "/images/hero-caregiver-with-client.jpg";
 
 export default function HomePage() {
   return (
@@ -74,6 +74,7 @@ export default function HomePage() {
                   <img
                     src={heroImage}
                     alt="Compassionate home care"
+                    fetchPriority="high"
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -115,7 +116,7 @@ export default function HomePage() {
               <ScaleIn>
                 <div className="relative aspect-[3/4] rounded-lg overflow-hidden shadow-xl">
                   <OptimizedImage
-                    src="https://aqyefuonagwwxjxfllcz.supabase.co/storage/v1/object/public/everett%20home%20staffing2/996c2aba0_image.png"
+                    src="/images/about-caregiver-checkup.jpg"
                     alt="Caregiver with elderly woman"
                     className="w-full h-full object-cover"
                     containerClassName="w-full h-full"
@@ -148,7 +149,7 @@ export default function HomePage() {
                 </div>
 
                 <div className="mt-10">
-                  <Link to={createPageUrl('About')} className="link-luxury">
+                  <Link to={createPageUrl('Services')} className="link-luxury">
                     <span className="group inline-flex items-center gap-2 text-elite-navy text-[13px] font-medium uppercase tracking-[0.08em]">
                       Learn More About Us
                       <ArrowRight size={16} weight="bold" className="group-hover:translate-x-1 transition-transform" />
@@ -267,7 +268,7 @@ export default function HomePage() {
               <ScaleIn>
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden shadow-xl">
                   <OptimizedImage
-                    src="https://aqyefuonagwwxjxfllcz.supabase.co/storage/v1/object/public/everett%20home%20staffing2/1d4f551fd_image.png"
+                    src="/images/personal-care.jpg"
                     alt="Join our team"
                     className="w-full h-full object-cover"
                     containerClassName="w-full h-full"

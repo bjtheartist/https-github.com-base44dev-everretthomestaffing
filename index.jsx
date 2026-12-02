@@ -10,7 +10,7 @@ import FAQ from "./pages/FAQ";
 
 import Resources from "./pages/Resources";
 
-import { BrowserRouter as Router, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from 'react-router-dom';
 
 const PAGES = {
     
@@ -60,6 +60,9 @@ function PagesContent() {
                 <Route path="/FAQ" element={<FAQ />} />
                 
                 <Route path="/Resources" element={<Resources />} />
+
+                {/* Any unknown address shows the home page instead of a blank screen */}
+                <Route path="*" element={<Navigate to="/" replace />} />
                 
             </Routes>
         </Layout>

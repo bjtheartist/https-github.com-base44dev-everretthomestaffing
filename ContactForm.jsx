@@ -26,24 +26,26 @@ export default function ContactForm() {
   }, [location.search, setValue]);
 
   const submitMutation = useMutation({
-    mutationFn: async (data) => {
-      // 1. Create InstantDB record
+    mutationFn: async ({ company_website, ...data }) => {
       const contactId = generateId();
-      await db.transact([
-        db.tx.ContactRequests[contactId].update({
-          ...data,
-          createdAt: Date.now(),
-        })
+
+      // Save a record and send the email notification side by side.
+      // The email is what reaches the office, so a database hiccup must not block it.
+      const [, emailResult] = await Promise.allSettled([
+        db.transact([
+          db.tx.ContactRequests[contactId].update({
+            ...data,
+            createdAt: Date.now(),
+          })
+        ]),
+        fetch('/.netlify/functions/send-email', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...data, company_website }),
+        }),
       ]);
 
-      // 2. Send email via Netlify function
-      const emailResponse = await fetch('/.netlify/functions/send-email', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      });
-
-      if (!emailResponse.ok) {
+      if (emailResult.status !== 'fulfilled' || !emailResult.value.ok) {
         throw new Error('Failed to send email notification');
       }
 
@@ -113,22 +115,31 @@ export default function ContactForm() {
             <p className="text-elite-charcoal text-[15px]">Tell us a little about your situation or inquiry.</p>
           </div>
 
+          {/* Spam trap: hidden from people, tempting to bots. Leave empty. */}
+          <div className="hidden" aria-hidden="true">
+            <label htmlFor="company_website">Company website</label>
+            <input id="company_website" type="text" tabIndex={-1} autoComplete="off" {...register("company_website")} />
+          </div>
+
           {/* Name & Phone Row */}
           <div className="grid md:grid-cols-2 gap-8">
             <div>
               <label htmlFor="name" className={labelClass}>Your Name</label>
               <input
                 id="name"
+                autoComplete="name"
                 {...register("name", { required: "Name is required" })}
                 className={inputBaseClass}
                 placeholder="Jane Doe"
               />
-              {errors.name && <span className="text-sm text-elite-rose mt-2 block">{errors.name.message}</span>}
+              {errors.name && <span className="text-sm text-red-700 mt-2 block">{errors.name.message}</span>}
             </div>
             <div>
               <label htmlFor="phone" className={labelClass}>Phone Number</label>
               <input
                 id="phone"
+                type="tel"
+                autoComplete="tel"
                 {...register("phone")}
                 className={inputBaseClass}
                 placeholder="(555) 123-4567"
@@ -143,11 +154,12 @@ export default function ContactForm() {
               <input
                 id="email"
                 type="email"
+                autoComplete="email"
                 {...register("email", { required: "Email is required" })}
                 className={inputBaseClass}
                 placeholder="jane@example.com"
               />
-              {errors.email && <span className="text-sm text-elite-rose mt-2 block">{errors.email.message}</span>}
+              {errors.email && <span className="text-sm text-red-700 mt-2 block">{errors.email.message}</span>}
             </div>
             <div>
               <label htmlFor="subject" className={labelClass}>Subject</label>
@@ -161,7 +173,7 @@ export default function ContactForm() {
                 <option value="General Question">General Question</option>
                 <option value="Partnership">Partnership Opportunity</option>
               </select>
-              {errors.subject && <span className="text-sm text-elite-rose mt-2 block">{errors.subject.message}</span>}
+              {errors.subject && <span className="text-sm text-red-700 mt-2 block">{errors.subject.message}</span>}
             </div>
           </div>
 
@@ -178,6 +190,12 @@ export default function ContactForm() {
 
           {/* Submit Button */}
           <div className="pt-4">
+            {submitMutation.isError && (
+              <p role="alert" className="text-sm text-red-700 mb-4">
+                Sorry, your message could not be sent. Please try again, or call us at{' '}
+                <a href="tel:+15174021891" className="underline">(517) 402-1891</a>.
+              </p>
+            )}
             <button
               type="submit"
               disabled={submitMutation.isPending}

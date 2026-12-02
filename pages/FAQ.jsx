@@ -122,7 +122,7 @@ export default function FAQ() {
               <div className="relative">
                 <div className="aspect-[4/5] rounded-lg overflow-hidden shadow-2xl">
                   <OptimizedImage
-                    src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=2000"
+                    src="/images/faq-hero.jpg"
                     alt="Support and guidance"
                     className="w-full h-full object-cover"
                     containerClassName="w-full h-full"
